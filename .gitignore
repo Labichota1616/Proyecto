@@ -1,0 +1,24 @@
+# Dependencias de Node
+/node_modules
+
+# Archivos de build y compilación (Vite/React)
+/dist
+/build
+/out
+/public/build
+/public/dist
+
+# Logs y Debug
+npm-debug.log
+yarn-error.log
+
+# Archivos de configuración sensibles (NO subir nunca a GitHub)
+.env
+.env.local
+.env.*.local
+
+# Archivos temporales de sistemas operativos e IDEs
+.DS_Store          # Mac
+Thumbs.db          # Windows
+*.sublime-workspace # Sublime Text
+.vscode/           # Visual Studio Code (a veces se ignoran settings)

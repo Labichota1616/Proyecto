@@ -1,0 +1,332 @@
+/* ========================================================== */
+/* ESTILOS GLOBALES Y BEM - DISEÑO ELEGANTE */
+/* ========================================================== */
+
+/* Variables de Color */
+:root {
+    --color-primary: #2ecc71; /* Verde esmeralda (Acción, Elegancia) */
+    --color-secondary: #34495e; /* Azul oscuro (Fondo, Texto) */
+    --color-text: #34495e;
+    --color-light-bg: #ecf0f1; /* Fondo muy claro */
+    --color-danger: #e74c3c;
+}
+
+/* Estilos Base */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-light-bg);
+    color: var(--color-text);
+}
+
+.main-content {
+    min-height: calc(100vh - 150px);
+    padding: 30px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.page-title {
+    text-align: center;
+    color: var(--color-secondary);
+    margin: 40px 0 10px;
+    font-size: 2.5em;
+    font-weight: 300;
+}
+
+.subtitle {
+    text-align: center;
+    color: #7f8c8d;
+    margin-bottom: 40px;
+    font-size: 1.1em;
+}
+
+/* Bloque: header */
+.header {
+    background-color: var(--color-secondary);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.header__logo {
+    font-size: 1.8em;
+    font-weight: 600;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.header__logo i {
+    color: var(--color-primary);
+    margin-right: 10px;
+}
+
+/* Elemento: header__nav */
+.header__nav {
+    display: flex;
+    gap: 25px;
+}
+
+.header__link {
+    color: white;
+    text-decoration: none;
+    padding: 8px 10px;
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 2px solid transparent;
+}
+
+.header__link:hover {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+/* Elemento: header__actions */
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Elemento: header__button */
+.header__button {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.header__button--login:hover {
+    background-color: #5d6d7e;
+}
+
+.header__button--logout {
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+}
+
+.header__button--logout:hover {
+    background-color: rgba(231, 76, 60, 0.1);
+}
+
+/* Elemento: header__cart */
+.header__cart {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-primary);
+    padding: 8px 12px;
+    border-radius: 50px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.header__cart:hover {
+    background-color: #27ae60;
+}
+
+.header__cart-count {
+    margin-left: 8px;
+}
+
+/* Bloque: footer */
+.footer {
+    background-color: var(--color-secondary);
+    color: #bdc3c7;
+    padding: 25px 30px;
+    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer__links {
+    display: flex;
+    gap: 15px;
+}
+
+.footer__link {
+    color: #bdc3c7;
+    text-decoration: none;
+}
+
+.footer__link:hover {
+    color: white;
+}
+
+/* ========================================================== */
+/* ESTILOS DE VISTAS (PRODUCTOS, LOGIN, DEVOLUCIONES) */
+/* ========================================================== */
+
+/* Bloque: product-card (ProductsPage) */
+.products-list-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 20px 0;
+}
+
+.product-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+    text-align: center;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.product-card__image-placeholder {
+    width: 100%;
+    height: 150px;
+    background-color: var(--color-light-bg);
+    border-bottom: 1px solid #eee;
+}
+
+.product-card__name {
+    font-size: 1.2em;
+    margin: 15px 0 5px;
+    color: var(--color-secondary);
+}
+
+.product-card__category {
+    font-size: 0.9em;
+    color: #7f8c8d;
+    margin-bottom: 10px;
+}
+
+.product-card__price {
+    font-size: 1.6em;
+    color: var(--color-danger);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.product-card__actions {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 15px 15px;
+}
+
+.product-card__button {
+    flex-grow: 1;
+    margin: 0 5px;
+    padding: 10px 0;
+    border-radius: 5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.product-card__button--details {
+    background-color: #bdc3c7;
+    color: white;
+}
+
+.product-card__button--details:hover {
+    background-color: #95a5a6;
+}
+
+.product-card__button--add {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.product-card__button--add:hover {
+    background-color: #27ae60;
+}
+
+/* Bloque: login-form (Login, ReturnsPage) */
+.login-form-container {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 40px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.login-form__group {
+    margin-bottom: 20px;
+}
+
+.login-form__group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--color-secondary);
+}
+
+.login-form__input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+.login-form__button--primary {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.login-form__button--primary:hover {
+    background-color: #27ae60;
+}
+
+/* Bloque: return-success-container (Devoluciones) */
+.return-success-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 40px;
+    background-color: white;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid var(--color-primary);
+}
+
+.success-icon {
+    font-size: 4em;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+}
+
+.detail-text {
+    color: #7f8c8d;
+    font-size: 0.95em;
+    margin-top: 10px;
+}
+
+/* Asegura que select y textarea mantengan el estilo elegante del input */
+.login-form select.login-form__input,
+.login-form textarea.login-form__input {
+    background-color: var(--color-light-bg);
+}
